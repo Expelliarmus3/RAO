@@ -1,0 +1,179 @@
+
+<style>
+    :root {
+        --primary-color: #6c5ce7;
+        --secondary-color: #a29bfe;
+        --text-color: #2d3436;
+        --bg-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+
+    /* Main Wrapper */
+    .rao-setup-wrapper {
+        min-height: 85vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: var(--bg-gradient);
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        padding: 20px;
+    }
+
+    /* Glass Card - Slightly wider for setup form */
+    .setup-card {
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        width: 100%;
+        max-width: 550px; /* Wider than login to accommodate fields */
+        padding: 40px;
+        border-radius: 24px;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        text-align: center;
+        transition: transform 0.3s ease;
+    }
+
+    .setup-card:hover {
+        transform: translateY(-5px);
+    }
+
+    /* Icon Container */
+    .icon-container {
+        width: 70px;
+        height: 70px;
+        background: linear-gradient(135deg, #6c5ce7, #a29bfe);
+        color: white;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 20px;
+        font-size: 28px;
+        box-shadow: 0 10px 20px rgba(108, 92, 231, 0.3);
+    }
+
+    .page-title {
+        color: var(--text-color);
+        font-size: 28px;
+        margin-bottom: 10px;
+        font-weight: 700;
+    }
+
+    .page-subtitle {
+        color: #636e72;
+        margin-bottom: 30px;
+        font-size: 15px;
+    }
+
+    /* Form Elements */
+    .form-group {
+        text-align: left;
+        margin-bottom: 20px;
+    }
+
+    .form-label {
+        font-size: 13px;
+        font-weight: 600;
+        color: #636e72;
+        margin-bottom: 8px;
+        display: block;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .form-input {
+        width: 100%;
+        padding: 12px 15px;
+        border: 2px solid #dfe6e9;
+        border-radius: 10px;
+        font-size: 16px;
+        transition: all 0.3s ease;
+        background: #fdfdfd;
+        box-sizing: border-box;
+    }
+
+    .form-input:focus {
+        border-color: var(--primary-color);
+        background: #fff;
+        outline: none;
+        box-shadow: 0 0 0 4px rgba(108, 92, 231, 0.1);
+    }
+
+    /* Grid for side-by-side inputs */
+    .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+    }
+
+    @media (max-width: 500px) {
+        .form-row {
+            grid-template-columns: 1fr;
+            gap: 0;
+        }
+    }
+
+    /* Button */
+    .btn-gradient {
+        width: 100%;
+        padding: 14px;
+        border: none;
+        border-radius: 10px;
+        background: linear-gradient(135deg, #6c5ce7 0%, #a29bfe 100%);
+        color: white;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: transform 0.2s, box-shadow 0.2s;
+        box-shadow: 0 10px 20px rgba(108, 92, 231, 0.2);
+        margin-top: 10px;
+    }
+
+    .btn-gradient:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 15px 25px rgba(108, 92, 231, 0.3);
+    }
+</style>
+
+<div class="rao-setup-wrapper">
+    <div class="setup-card">
+        <!-- Profile Icon -->
+        <div class="icon-container">
+            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+        </div>
+        
+        <h2 class="page-title">Setup Profile</h2>
+        <p class="page-subtitle">Let's complete your registration details.</p>
+        
+        <form action="/setup" method="POST">
+            <div class="form-group">
+                <label class="form-label">Full Name</label>
+                <input type="text" name="full_name" class="form-input" placeholder="e.g. John Doe" required>
+            </div>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label class="form-label">Qualification / Title</label>
+                    <input type="text" name="qualification" class="form-input" placeholder="e.g. B.Tech / Dr." required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Phone No</label>
+                    <input type="text" name="phone" class="form-input" placeholder="+1 234 567 890" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Current College / Institution</label>
+                <input type="text" name="college" class="form-input" placeholder="e.g. State University" required>
+            </div>
+            
+            {% if current_user.role == 'Professor' %}
+            <div class="form-group">
+                <label class="form-label">Research Domain</label>
+                <input type="text" name="research_domain" class="form-input" placeholder="e.g. AI, Clean Energy">
+            </div>
+            {% endif %}
+
+            <button type="submit" class="btn-gradient">Save & Continue</button>
+        </form>
+    </div>
+</div>

@@ -1,0 +1,268 @@
+
+<!-- Page-Specific Styles -->
+<style>
+    :root {
+        --primary-color: #6c5ce7;
+        --secondary-color: #a29bfe;
+        --text-color: #2d3436;
+        --bg-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+
+    /* Main Wrapper to center everything and provide background */
+    .rao-auth-wrapper {
+        min-height: 85vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: var(--bg-gradient);
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        padding: 20px;
+        border-radius: 12px; /* Optional: in case it's inside another container */
+    }
+
+    /* The Glass Card */
+    .auth-card {
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        width: 100%;
+        max-width: 420px;
+        padding: 40px;
+        border-radius: 24px;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+        transition: transform 0.3s ease;
+    }
+
+    .auth-card:hover {
+        transform: translateY(-5px);
+    }
+
+    /* Decorative Circle behind the logo */
+    .logo-container {
+        width: 70px;
+        height: 70px;
+        background: linear-gradient(135deg, #6c5ce7, #a29bfe);
+        color: white;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 20px;
+        font-size: 28px;
+        box-shadow: 0 10px 20px rgba(108, 92, 231, 0.3);
+    }
+
+    .auth-title {
+        color: var(--text-color);
+        font-size: 28px;
+        margin-bottom: 10px;
+        font-weight: 700;
+    }
+
+    .auth-subtitle {
+        color: #636e72;
+        margin-bottom: 35px;
+        font-size: 15px;
+        line-height: 1.5;
+    }
+
+    /* Form Styling */
+    .form-group {
+        text-align: left;
+        margin-bottom: 20px;
+        position: relative;
+    }
+
+    .form-label {
+        font-size: 13px;
+        font-weight: 600;
+        color: #636e72;
+        margin-bottom: 8px;
+        display: block;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .form-input {
+        width: 100%;
+        padding: 12px 15px;
+        border: 2px solid #dfe6e9;
+        border-radius: 10px;
+        font-size: 16px;
+        transition: all 0.3s ease;
+        background: #fdfdfd;
+        box-sizing: border-box; /* Ensures padding doesn't affect width */
+    }
+
+    .form-input:focus {
+        border-color: var(--primary-color);
+        background: #fff;
+        outline: none;
+        box-shadow: 0 0 0 4px rgba(108, 92, 231, 0.1);
+    }
+
+    /* Styled Select Box */
+    .form-select {
+        width: 100%;
+        padding: 12px 15px;
+        border: 2px solid #dfe6e9;
+        border-radius: 10px;
+        font-size: 16px;
+        background-color: #fff;
+        cursor: pointer;
+        box-sizing: border-box;
+    }
+
+    /* Action Button */
+    .btn-gradient {
+        width: 100%;
+        padding: 14px;
+        border: none;
+        border-radius: 10px;
+        background: linear-gradient(135deg, #6c5ce7 0%, #a29bfe 100%);
+        color: white;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: transform 0.2s, box-shadow 0.2s;
+        box-shadow: 0 10px 20px rgba(108, 92, 231, 0.2);
+    }
+
+    .btn-gradient:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 15px 25px rgba(108, 92, 231, 0.3);
+    }
+
+    .btn-gradient:active {
+        transform: translateY(0);
+    }
+
+    /* Switcher Link */
+    .auth-switcher {
+        margin-top: 25px;
+        font-size: 14px;
+        color: #636e72;
+    }
+
+    .auth-switcher a {
+        color: var(--primary-color);
+        text-decoration: none;
+        font-weight: 600;
+        position: relative;
+    }
+
+    .auth-switcher a::after {
+        content: '';
+        position: absolute;
+        width: 100%;
+        height: 2px;
+        bottom: -2px;
+        left: 0;
+        background-color: var(--primary-color);
+        transform: scaleX(0);
+        transform-origin: bottom right;
+        transition: transform 0.3s ease-out;
+    }
+
+    .auth-switcher a:hover::after {
+        transform: scaleX(1);
+        transform-origin: bottom left;
+    }
+
+    /* Animation Classes */
+    .fade-in {
+        animation: fadeIn 0.5s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+</style>
+
+<div class="rao-auth-wrapper">
+    <div class="auth-card">
+        <!-- Logo / Icon -->
+        <div class="logo-container">
+            <!-- Simple SVG Lock Icon -->
+            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+        </div>
+        
+        <h2 class="auth-title">Welcome to RAO</h2>
+        <p class="auth-subtitle">Unlock your optimization potential.<br>Please login or setup your profile.</p>
+        
+        <!-- Login Section -->
+        <div id="login-section" class="fade-in">
+            <form action="/login" method="POST">
+                <div class="form-group">
+                    <label class="form-label">Email Address</label>
+                    <input type="email" name="email" class="form-input" placeholder="student@university.edu" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Password</label>
+                    <input type="password" name="password" class="form-input" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="btn-gradient">Sign In</button>
+            </form>
+            <p class="auth-switcher">
+                New to RAO? <a href="#" onclick="showSignup(); return false;">Create Profile</a>
+            </p>
+        </div>
+
+        <!-- Signup Section -->
+        <div id="signup-section" class="fade-in" style="display:none;">
+            <form action="/signup" method="POST">
+                <div class="form-group">
+                    <label class="form-label">I am a</label>
+                    <select name="role" class="form-select">
+                        <option value="Student">Student</option>
+                        <option value="Professor">Professor</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Email Address</label>
+                    <input type="email" name="email" class="form-input" placeholder="you@example.com" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Create Password</label>
+                    <input type="password" name="password" class="form-input" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="btn-gradient">Create Account</button>
+            </form>
+            <p class="auth-switcher">
+                Already have an account? <a href="#" onclick="showLogin(); return false;">Login</a>
+            </p>
+        </div>
+    </div>
+</div>
+
+<script>
+    function showSignup() {
+        const login = document.getElementById('login-section');
+        const signup = document.getElementById('signup-section');
+        
+        login.style.display = 'none';
+        signup.style.display = 'block';
+        
+        // Reset animation
+        signup.classList.remove('fade-in');
+        void signup.offsetWidth; // trigger reflow
+        signup.classList.add('fade-in');
+    }
+
+    function showLogin() {
+        const login = document.getElementById('login-section');
+        const signup = document.getElementById('signup-section');
+        
+        signup.style.display = 'none';
+        login.style.display = 'block';
+        
+        // Reset animation
+        login.classList.remove('fade-in');
+        void login.offsetWidth; // trigger reflow
+        login.classList.add('fade-in');
+    }
+</script>
